@@ -22,9 +22,13 @@
     "@ngrx/effects": "^15.4.0",
     "@ngrx/store": "^15.4.0",
     "@ngrx/store-devtools": "^15.4.0",
+    "emoji-toolkit": "^9.0.0",
+    "mermaid": "^11.0.0",
     "monaco-editor": "^0.39.0",
     "ng-zorro-antd": "^15.1.0",
+    "ngx-markdown": "^15.1.2",
     "rxjs": "~7.8.0",
+    "split.js": "^1.6.5",
     "tslib": "^2.3.0",
     "zone.js": "~0.12.0"
   },

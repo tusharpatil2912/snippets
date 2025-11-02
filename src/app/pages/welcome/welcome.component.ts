@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 // import { Store } from '@ngrx/store';
 import { NzConfigService } from 'ng-zorro-antd/core/config';
@@ -7,6 +7,7 @@ import { NzConfigService } from 'ng-zorro-antd/core/config';
 import { SharedService } from 'src/app/shared.service';
 import { Snippet } from 'src/app/snippet.model';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import Split from 'split.js';
 
 @Component({
   selector: 'app-welcome',
@@ -14,6 +15,8 @@ import { NzMessageService } from 'ng-zorro-antd/message';
   styleUrls: ['./welcome.component.scss']
 })
 export class WelcomeComponent implements OnInit {
+
+  public isMarkdownMode: boolean = false;
 
   dark = false;
   nzEditorOption: any;
@@ -48,6 +51,18 @@ export class WelcomeComponent implements OnInit {
     });
   }
 
+  public onEditorModeChange(mode: boolean): void {
+    this.isMarkdownMode = mode;
+    if(this.isMarkdownMode) {
+      setTimeout(() => {
+        const isMobileDevice = window.innerWidth < 480;
+        Split(['#split-0', '#split-1'], {
+          direction: isMobileDevice ? 'vertical' : 'horizontal',
+        });
+      }, 100);
+    }
+  }
+
   ngOnInit() {
     this.snippetId=this.activeRoute.snapshot.params['id'];
     this.nzEditorOption = {
@@ -55,7 +70,7 @@ export class WelcomeComponent implements OnInit {
     };
     if(this.snippetId) {
       this.loadData();
-    } 
+    }     
   }
 
   changeLanguage(lang: string){

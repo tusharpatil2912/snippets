@@ -3,6 +3,23 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  nz-sider {
+    overflow: auto;
+  }
+}
+
+::ng-deep {
+  .sidebar-item-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: inherit !important;
+  }
+
+  .blank-space-item {
+    height: 36px;
+  }
 }
 
 .my-icon {
@@ -19,6 +36,7 @@
   z-index: 10;
   min-height: 100vh;
   box-shadow: 2px 0 6px rgba(0,21,41,.35);
+  display: block;
 }
 
 .header-trigger {
@@ -75,11 +93,47 @@ nz-header {
 }
 
 nz-content {
-  margin: 24px;
+  margin-top: 2px;
 }
 
 .inner-content {
-  padding: 24px;
+  padding: 10px;
   background: #fff;
   height: 100%;
+}
+
+// customize scrollbar color
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #083055;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #0e4d89;
+}
+
+
+@media screen and (max-width: 480px) {
+
+  .menu-sidebar {
+    &.collapsed-sidebar {
+      display: none;
+    }
+
+    &.expanded-sidebar {
+      display: block;
+    }
+  }
+
 }

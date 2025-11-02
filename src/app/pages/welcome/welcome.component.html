@@ -1,10 +1,13 @@
+<div class="main-wrapper-container">
 <input type="text" [(ngModel)]="title" class="title-input" placeholder="Title">
 <div nz-row nzJustify="space-between">
-    <div nz-col nzSpan="12">
+    <div nz-col nzSpan="10">
         <p nz-paragraph style="margin-bottom: 15px;">
-            Change Theme
             <nz-switch [ngModel]="dark" (ngModelChange)="onDarkModeChange($event)" [nzUnCheckedChildren]="unchecked"
                 [nzCheckedChildren]="checked"></nz-switch>
+            &nbsp;
+            <nz-switch [ngModel]="isMarkdownMode" (ngModelChange)="onEditorModeChange($event)" [nzUnCheckedChildren]="codeEditor"
+                [nzCheckedChildren]="mdEditor"></nz-switch>
         </p>
         <ng-template #unchecked>
             <span nz-icon nzType="bulb"></span>
@@ -12,8 +15,14 @@
         <ng-template #checked>
             <span nz-icon nzType="poweroff"></span>
         </ng-template>
+        <ng-template #codeEditor>
+            <span nz-icon nzType="code"></span>
+        </ng-template>
+        <ng-template #mdEditor>
+            <span nz-icon nzType="file-markdown"></span>
+        </ng-template>
     </div>
-    <div nz-col nzSpan="12" style="text-align: right;">
+    <div nz-col nzSpan="14" style="text-align: right;">
         <!-- <nz-select [ngModel]="selectedLang" nzPlaceHolder="Language">
             <nz-option  *ngFor="let lang of languages" (click)="changeLanguage(lang)" [nzValue]="lang" [nzLabel]="lang"></nz-option>
         </nz-select> -->
@@ -23,4 +32,16 @@
     </div>
 </div>
 
-<nz-code-editor class="editor" [(ngModel)]="code" [nzEditorOption]="nzEditorOption"></nz-code-editor>
+<nz-code-editor *ngIf="!isMarkdownMode" class="editor" [(ngModel)]="code" [nzEditorOption]="nzEditorOption"></nz-code-editor>
+<div class="tp-mardown-editor-preview split" *ngIf="isMarkdownMode">
+    <div id="split-0" class="tp-markdown-editor">
+        <textarea class="tp-markdown-editor-text" name="code-text" id="code-text" [(ngModel)]="code"></textarea>
+    </div>
+    <div class="tp-markdown-preview" id="split-1">
+        <markdown
+          lineNumbers emoji mermaid
+          [data]="code">
+        </markdown>
+    </div>
+</div>
+</div>

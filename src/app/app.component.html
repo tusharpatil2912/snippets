@@ -1,5 +1,5 @@
 <nz-layout class="app-layout">
-  <nz-sider class="menu-sidebar" nzCollapsible nzWidth="256px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed"
+  <nz-sider class="menu-sidebar" nzCollapsible nzWidth="256px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed" [ngClass]="isCollapsed ? 'collapsed-sidebar' : 'expanded-sidebar'"
     [nzTrigger]="null">
     <div class="sidebar-logo">
       <a routerLink="/">
@@ -13,7 +13,11 @@
       <li nz-submenu nzOpen nzTitle="All Snippets" nzIcon="code">
         <ul>
           <li nz-menu-item nzMatchRouter *ngFor="let snip of snippets$ | async">
-            <a routerLink="/snippet/{{snip.id}}">{{snip.title}}</a>
+            <a class="sidebar-item-link" [title]="snip.title" routerLink="/snippet/{{snip.id}}">{{snip.title}}</a>
+          </li>
+          <li class="blank-space-item">
+            <!-- blank space -->
+             &nbsp;
           </li>
         </ul>
       </li>

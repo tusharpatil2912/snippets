@@ -29,6 +29,8 @@ import { DefaultComponent } from './pages/default/default.component';
 import { NzMessageModule, NzMessageService } from 'ng-zorro-antd/message';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzAutocompleteModule } from 'ng-zorro-antd/auto-complete';
+import { MarkdownModule } from 'ngx-markdown';
+import { SecurityContext } from '@angular/core';
 // import { StoreModule } from '@ngrx/store';
 // import { EffectsModule } from '@ngrx/effects';
 // import { reducers } from './redux';
@@ -77,6 +79,9 @@ const firebaseConfig = {
     NzMessageModule,
     NzCardModule,
     NzAutocompleteModule,
+    MarkdownModule.forRoot({
+      sanitize: SecurityContext.NONE
+    }),
     // StoreModule.forRoot(reducers), EffectsModule.forRoot([SnippetEffect]),
     // StoreDevtoolsModule.instrument({
     //   maxAge: 30
